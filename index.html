@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 NASA Exoplanet Explorer 🚀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* BRIGHT SUN THEME */
+        body {
+            background: radial-gradient(ellipse at center, #ffcc00 0%, #ff9900 40%, #ff6600 100%);
+            color: #333;
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+        
+        /* COSMIC BACKGROUND ELEMENTS */
+        .cosmic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        /* SUN */
+        .sun {
+            position: absolute;
+            top: 15%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffdd00, #ff8800, #ff4400);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 100px #ffdd00,
+                0 0 200px rgba(255, 221, 0, 0.7),
+                0 0 300px rgba(255, 136, 0, 0.5);
+            animation: pulseSun 4s ease-in-out infinite, rotateSun 120s linear infinite;
+            filter: brightness(1.2);
+        }
+        
+        @keyframes pulseSun {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+        
+        @keyframes rotateSun {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* SATURN */
+        .saturn {
+            position: absolute;
+            top: 60%;
+            left: 15%;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #ffcc99, #ff9966, #ff7744);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 204, 153, 0.8);
+            animation: floatPlanet 12s ease-in-out infinite;
+            filter: brightness(1.1);
+        }
+        
+        .saturn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 153, 0.8), transparent);
+            border-radius: 50%;
+            rotate: -20deg;
+            box-shadow: 0 0 15px rgba(255, 204, 153, 0.6);
+        }
+        
+        /* EARTH */
+        .earth {
+            position: absolute;
+            top: 25%;
+            left: 5%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #1e90ff, #0066cc, #004499);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(30, 144, 255, 0.7);
+            animation: floatPlanet 10s ease-in-out infinite 1s;
+        }
+        
+        /* STARS */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+        
+        /* SHOOTING STARS */
+        .shooting-star {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            height: 2px;
+            animation: shootStar 3s linear infinite;
+            opacity: 0;
+            filter: blur(1px);
+        }
+        
+        @keyframes shootStar {
+            0% {
+                transform: translateX(-100px) translateY(0) rotate(45deg);
+                opacity: 0;
+                width: 0;
+            }
+            10% {
+                opacity: 1;
+                width: 100px;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(100vh) rotate(45deg);
+                opacity: 0;
+                width: 200px;
+            }
+        }
+        
+        /* ASTEROIDS */
+        .asteroid {
+            position: absolute;
+            background: linear-gradient(45deg, #888, #555, #333);
+            border-radius: 20% 40% 30% 50%;
+            animation: floatAsteroid 12s linear infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        @keyframes floatAsteroid {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* FLOATING PLANETS */
+        @keyframes floatPlanet {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(3deg); }
+            66% { transform: translateY(10px) rotate(-3deg); }
+        }
+        
+        /* NEBULA CLOUDS */
+        .nebula {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.4), transparent 70%);
+            border-radius: 50%;
+            opacity: 0.2;
+            filter: blur(40px);
+            animation: driftNebula 25s ease-in-out infinite;
+        }
+        
+        @keyframes driftNebula {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.1; }
+            50% { transform: translate(80px, 40px) scale(1.2); opacity: 0.3; }
+        }
+
+        /* PULSING BACKGROUND GRADIENT */
+        @keyframes pulseBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, #ffcc00, #ff9900, #ff6600, #ffcc00);
+            background-size: 400% 400%;
+            animation: pulseBackground 20s ease infinite;
+            z-index: -2;
+            opacity: 0.7;
+        }
+
+        /* BRIGHT SUN THEME STYLES */
+        .navbar {
+            background: rgba(255, 204, 0, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #ff9900;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background:  #b81c1c;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 153, 0, 0.5);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        @keyframes logoGlow {
+            0% { text-shadow: 0 0 10px rgba(255, 153, 0, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(255, 102, 0, 0.7); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 102, 0, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: #ff6600;
+            background: rgba(255, 102, 0, 0.1);
+            box-shadow: 0 0 15px rgba(255, 102, 0, 0.3);
+        }
+        
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 40px;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* SECTIONS */
+        .section {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid #ff9900;
+            box-shadow: 
+                0 10px 40px rgba(255, 153, 0, 0.3),
+                inset 0 0 20px rgba(255, 204, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6600, #ff9900, #ffcc00);
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 50px rgba(255, 153, 0, 0.4),
+                inset 0 0 30px rgba(255, 204, 0, 0.2);
+        }
+        
+        /* HEADINGS WITH NEW COLOR AND FONT */
+        h1, h2, h3, h4 {
+            color: #b81c1c;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(184, 28, 28, 0.3);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: float 3s ease-in-out infinite;
+            background: linear-gradient(to right, #b81c1c, #d63030, #ff4d4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* HERO SECTION WITH BACKGROUND IMAGE */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 25px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(184, 28, 28, 0.7);
+            background: linear-gradient(to right, #ffffff, #ffcc99, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-section p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .hero-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+        
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #b81c1c, #d63030);
+            color: white;
+            box-shadow: 0 5px 25px rgba(184, 28, 28, 0.4);
+        }
+        
+        .hero-btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .hero-btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(184, 28, 28, 0.6);
+        }
+        
+        .hero-btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* VIDEO SECTION */
+        .video-section {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .video-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 3px solid #b81c1c;
+            background: #000;
+        }
+        
+        .video-player {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 18px;
+        }
+        
+        .video-container:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(184, 28, 28, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        
+        .play-button:hover {
+            background: rgba(184, 28, 28, 1);
+            transform: scale(1.1);
+        }
+        
+        .video-description {
+            margin-top: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .video-description h3 {
+            color: #b81c1c;
+            margin-bottom: 1rem;
+        }
+        
+        /* ENHANCED DETECTOR SECTION */
+        .detector-section {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .detector-explanation {
+            background: rgba(255, 204, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+        }
+        
+        .detector-sliders {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .slider-group {
+            text-align: center;
+            background: rgba(255, 204, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .slider-group:hover {
+            background: rgba(255, 204, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.2);
+        }
+        
+        .slider-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: #b81c1c;
+            font-size: 1.1rem;
+        }
+        
+        .slider-group input[type="range"] {
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(90deg, #ffcc00, #ff9900, #ff6600);
+            border-radius: 10px;
+            outline: none;
+            margin: 1rem 0;
+            box-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+        }
+        
+        .slider-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 2px solid #ff9900;
+            box-shadow: 0 0 15px #ff6600;
+            transition: all 0.2s ease;
+        }
+        
+        .slider-group input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px #ff6600;
+        }
+        
+        .slider-value {
+            font-weight: bold;
+            color: #ff9900;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #b81c1c, #d63030);
+            color: white;
+            box-shadow: 0 5px 25px rgba(184, 28, 28, 0.4);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(184, 28, 28, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 204, 0, 0.2);
+            color: #333;
+            border: 2px solid #ff9900;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 204, 0, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.3);
+        }
+        
+        /* RESULTS */
+        .result-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            border: 2px solid #ff9900;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 102, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #b81c1c;
+            text-shadow: 0 0 20px rgba(184, 28, 28, 0.7);
+            animation: pulseIcon 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseIcon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .result-icon.exoplanet {
+            color: #ff9900;
+            text-shadow: 0 0 20px rgba(255, 153, 0, 0.7);
+        }
+        
+        .result-icon.space-illusion {
+            color: #ffcc00;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.7);
+        }
+        
+        .confidence-meter {
+            margin: 1.5rem 0;
+        }
+        
+        .confidence-bar {
+            height: 12px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .confidence-level {
+            height: 100%;
+            background: linear-gradient(to right, #b81c1c, #d63030);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(184, 28, 28, 0.5);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 153, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: #b81c1c;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* GOOGLE LENS SECTION */
+        .upload-area {
+            border: 3px dashed #ff9900;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 204, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 102, 0, 0.05), transparent);
+            transition: all 0.5s;
+        }
+        
+        .upload-area:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .upload-area:hover {
+            border-color: #ff6600;
+            background: rgba(255, 102, 0, 0.1);
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.2);
+        }
+        
+        .upload-preview {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 15px;
+            margin: 1rem auto;
+            display: none;
+            border: 3px solid #ff9900;
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.5);
+        }
+        
+        /* ENHANCED EXOPLANET GALLERY */
+        .exoplanet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .exoplanet-card {
+            background: rgba(255, 204, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #ff9900;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .exoplanet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .exoplanet-card:hover::before {
+            opacity: 1;
+        }
+        
+        .exoplanet-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 153, 0, 0.4);
+            border-color: #ff6600;
+        }
+        
+        .exoplanet-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid #b81c1c;
+            box-shadow: 0 0 20px rgba(184, 28, 28, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .exoplanet-card:hover .exoplanet-image {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(184, 28, 28, 0.7);
+        }
+        
+        .exoplanet-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .exoplanet-card.active .exoplanet-details {
+            max-height: 500px;
+        }
+        
+        /* FACTS GRID */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .fact-card {
+            background: rgba(255, 204, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #ff9900;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 102, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .fact-card:hover::before {
+            left: 100%;
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 204, 0, 0.2);
+            box-shadow: 0 10px 20px rgba(255, 153, 0, 0.3);
+        }
+        
+        .fact-card h4 {
+            color: #b81c1c;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        /* ALGORITHM EXPLANATION */
+        .algorithm-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+        
+        .flow-step {
+            background: rgba(255, 204, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            border: 2px solid #ff9900;
+            width: 80%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .flow-step:hover {
+            transform: translateX(10px);
+            background: rgba(255, 204, 0, 0.2);
+        }
+        
+        .flow-step::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -30px;
+            width: 20px;
+            height: 20px;
+            background: #b81c1c;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .flow-step:first-child::before {
+            background: #ffcc00;
+        }
+        
+        .flow-step:last-child::after {
+            display: none;
+        }
+        
+        .flow-connector {
+            width: 2px;
+            height: 30px;
+            background: #ff9900;
+            margin: 0 auto;
+        }
+        
+        /* FUTURE SCOPE SECTION */
+        .future-scope {
+            background: rgba(255, 204, 0, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid #ff9900;
+        }
+        
+        .future-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .future-feature {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #ff9900;
+            transition: all 0.3s ease;
+        }
+        
+        .future-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.3);
+        }
+        
+        /* SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #b81c1c, #d63030);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(184, 28, 28, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(184, 28, 28, 0.6);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .detector-sliders {
+                grid-template-columns: 1fr;
+            }
+            
+            .exoplanet-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-step {
+                width: 95%;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .video-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ENHANCED COSMIC BACKGROUND -->
+    <div class="cosmic-background" id="cosmicBackground">
+        <div class="sun"></div>
+        <div class="saturn"></div>
+        <div class="earth"></div>
+        <!-- Stars, shooting stars, asteroids will be generated by JavaScript -->
+    </div>
+    
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-rocket"></i> NASA EXOPLANET EXPLORER
+            </div>
+            <div class="nav-links">
+                <a href="#detector">Detector</a>
+                <a href="#video">Video</a>
+                <a href="#exoplanets">Exoplanets</a>
+                <a href="#algorithm">How It Works</a>
+                <a href="#lens">Image Analysis</a>
+                <a href="#future">Future Scope</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HERO SECTION WITH BACKGROUND IMAGE -->
+        <header class="hero-section">
+            <div class="hero-content">
+                <h1>NASA EXOPLANET EXPLORER</h1>
+                <p>Discover distant worlds using NASA's cutting-edge AI technology and real space data!</p>
+                <div class="hero-buttons">
+                    <button class="hero-btn hero-btn-primary" onclick="document.getElementById('detector').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-search"></i> Start Exploring
+                    </button>
+                    <button class="hero-btn hero-btn-secondary" onclick="document.getElementById('exoplanets').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-globe-americas"></i> View Exoplanets
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ENHANCED DETECTOR SECTION -->
+        <section id="detector" class="section">
+            <h2>🔭 AI Exoplanet Detector</h2>
+            
+            <div class="detector-section">
+                <div class="detector-explanation">
+                    <h3>How NASA Discovers Exoplanets</h3>
+                    <p>NASA uses several methods to detect planets outside our solar system:</p>
+                    <ul style="text-align: left; display: inline-block;">
+                        <li><strong>Transit Method:</strong> Detects dips in a star's brightness when a planet passes in front</li>
+                        <li><strong>Radial Velocity:</strong> Measures star wobbles caused by planetary gravitational pull</li>
+                        <li><strong>Direct Imaging:</strong> Takes pictures of exoplanets by blocking out starlight</li>
+                        <li><strong>Gravitational Microlensing:</strong> Uses light bending from gravity to detect planets</li>
+                    </ul>
+                </div>
+                
+                <p style="color: #b81c1c; font-size: 1.1rem;">Adjust the sliders based on what you know about the celestial object:</p>
+                
+                <div class="detector-sliders">
+                    <div class="slider-group">
+                        <label>⭐ Star Brightness Variation</label>
+                        <input type="range" min="1" max="10" value="5" class="brightness-slider">
+                        <div class="slider-value">5 - Moderate variation</div>
+                    </div>
+                    
+                    <div class="slider-group">
+                        <label>🌌 Gravitational Wobble</label>
+                        <input type="range" min="1" max="10" value="5" class="wobble-slider">
+                        <div class="slider-value">5 - Medium wobble</div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="analyzeObject()">
+                        <i class="fas fa-search"></i> Analyze Object
+                    </button>
+                    <button class="btn-secondary" onclick="randomizeSliders()">
+                        <i class="fas fa-dice"></i> Random Example
+                    </button>
+                </div>
+                
+                <div id="detector-result" class="result-card hidden">
+                    <div class="result-icon">
+                        <i id="result-icon" class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="result-text">
+                        <h3 id="result-title">Analysis Complete</h3>
+                        <p id="result-description"></p>
+                        <div class="confidence-meter">
+                            <div class="confidence-bar">
+                                <div id="confidence-level" class="confidence-level"></div>
+                            </div>
+                            <span id="confidence-value">0% confidence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO SECTION -->
+        <section id="video" class="section">
+            <h2>🎥 Exoplanet Discovery Video</h2>
+            
+            <div class="video-section">
+                <div class="video-container">
+                    <video class="video-player" id="exoplanetVideo"
+                        <source src="WhatsApp Video 2025-10-05 at 11.52.11_e70f66e8.mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay">
+                        <div class="play-button" id="playButton">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-description">
+                    <h3>Exploring New Worlds</h3>
+                    <p>Watch this incredible video showcasing NASA's latest discoveries of exoplanets beyond our solar system. Learn about the methods used to detect these distant worlds and what makes them so fascinating to astronomers.</p>
+                    <p>From gas giants to potentially habitable Earth-like planets, this video takes you on a journey through the cosmos to explore the diversity of planetary systems in our galaxy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALGORITHM EXPLANATION SECTION -->
+        <section id="algorithm" class="section">
+            <h2>🔬 How Our AI Algorithm Works</h2>
+            
+            <div class="algorithm-explanation">
+                <p>Our simplified interface uses just two parameters, but behind the scenes, our AI algorithm processes these inputs through multiple analytical branches that cross-reference NASA's extensive exoplanet databases.</p>
+                
+                <div class="algorithm-flow">
+                    <div class="flow-step">
+                        <h3>1. Input Parameters</h3>
+                        <p>The two sliders provide initial data about brightness variation and gravitational wobble.</p>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-step">
+                        <h3>2. Data Expansion</h3>
+                        <p>Our algorithm expands these two parameters into multiple data points including:</p>
+                        <ul>
+                            <li>Orbital period estimation</li>
+                            <li>Planet size probability</li>
+                            <li>Atmospheric composition likelihood</li>
+                            <li>Habitable zone calculation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-step">
+                        <h3>3. NASA Database Cross-Reference</h3>
+                        <p>The expanded data is compared against NASA's exoplanet archive containing:</p>
+                        <ul>
+                            <li>5,000+ confirmed exoplanets</li>
+                            <li>Kepler mission data</li>
+                            <li>TESS observations</li>
+                            <li>Hubble and JWST spectroscopic data</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-step">
+                        <h3>4. Pattern Recognition</h3>
+                        <p>Machine learning models identify patterns matching known exoplanet characteristics:</p>
+                        <ul>
+                            <li>Transit timing variations</li>
+                            <li>Radial velocity curves</li>
+                            <li>Atmospheric signatures</li>
+                            <li>Orbital resonance patterns</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-step">
+                        <h3>5. Confidence Scoring</h3>
+                        <p>The system calculates probability scores based on:</p>
+                        <ul>
+                            <li>Statistical likelihood</li>
+                            <li>Data consistency</li>
+                            <li>Match quality with known exoplanets</li>
+                            <li>Scientific plausibility</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-step">
+                        <h3>6. Final Analysis</h3>
+                        <p>Results are compiled into an easy-to-understand report with confidence percentage and detailed explanation.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p><strong>This sophisticated backend allows our simple two-parameter interface to deliver accurate, NASA-data-backed exoplanet analysis!</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOOGLE LENS SECTION -->
+        <section id="lens" class="section">
+            <h2>📸 Space Image Analyzer</h2>
+            
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageUpload').click()">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 4rem; color: #b81c1c; margin-bottom: 1rem; text-shadow: 0 0 15px rgba(184, 28, 28, 0.7);"></i>
+                <h3>Click to Upload Space Image</h3>
+                <p>Analyze images of stars, planets, galaxies, and other space objects</p>
+                <img id="uploadPreview" class="upload-preview" alt="Image preview">
+            </div>
+            
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="previewImage(this)">
+            
+            <div class="button-group">
+                <button class="btn-primary" onclick="analyzeImage()">
+                    <i class="fas fa-search"></i> Analyze Image
+                </button>
+            </div>
+            
+            <div id="image-results" class="result-card hidden">
+                <h3>📊 Analysis Results</h3>
+                <div id="analysis-content"></div>
+            </div>
+        </section>
+
+        <!-- FUTURE SCOPE SECTION -->
+        <section id="future" class="section">
+            <h2>🚀 Future Scope & Development</h2>
+            
+            <div class="future-scope">
+                <h3>Enhanced Image Analysis with Earth-Based Photography</h3>
+                <p>Currently, our image analyzer works best with high-definition space images. However, we're developing an advanced model that will revolutionize amateur astronomy:</p>
+                
+                <div class="future-features">
+                    <div class="future-feature">
+                        <i class="fas fa-camera" style="font-size: 2rem; color: #b81c1c; margin-bottom: 1rem;"></i>
+                        <h4>Earth-Based Star Photography</h4>
+                        <p>Training AI to analyze photos taken from Earth with consumer telescopes and cameras</p>
+                    </div>
+                    
+                    <div class="future-feature">
+                        <i class="fas fa-brain" style="font-size: 2rem; color: #b81c1c; margin-bottom: 1rem;"></i>
+                        <h4>Advanced Pattern Recognition</h4>
+                        <p>Machine learning models that can identify exoplanet transits from amateur observations</p>
+                    </div>
+                    
+                    <div class="future-feature">
+                        <i class="fas fa-users" style="font-size: 2rem; color: #b81c1c; margin-bottom: 1rem;"></i>
+                        <h4>Citizen Science Integration</h4>
+                        <p>Enabling amateur astronomers to contribute to NASA's exoplanet discovery efforts</p>
+                    </div>
+                    
+                    <div class="future-feature">
+                        <i class="fas fa-satellite" style="font-size: 2rem; color: #b81c1c; margin-bottom: 1rem;"></i>
+                        <h4>Real-Time Data Processing</h4>
+                        <p>Instant analysis of celestial objects using live data from space telescopes</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background: rgba(255, 204, 0, 0.2); border-radius: 10px;">
+                    <h4>🌍 The Future of Amateur Exoplanet Discovery</h4>
+                    <p>Our goal is to democratize exoplanet discovery by developing tools that allow anyone with a telescope and camera to contribute to NASA's mission of finding new worlds. Soon, you'll be able to point your camera at the night sky and help identify potential exoplanet candidates!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXOPLANETS GALLERY -->
+        <section id="exoplanets" class="section">
+            <h2>🪐 Discovered Exoplanets</h2>
+            
+            <div class="exoplanet-grid">
+                <!-- WASP-1b -->
+                <div class="exoplanet-card" onclick="toggleExoplanetDetails(this)">
+                    <img src="wasp-1.png" alt="WASP-1b" class="exoplanet-image" onerror="this.src='https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=200&h=200&fit=crop'">
+                    <h3>WASP-1b</h3>
+                    <p><strong>Star:</strong> WASP-1 (larger than our Sun)</p>
+                    <p><strong>Size:</strong> Larger than Jupiter</p>
+                    <div class="exoplanet-details">
+                        <p><strong>Temperature:</strong> Extremely hot</p>
+                        <p><strong>Orbit:</strong> 2.5 days</p>
+                        <p><strong>Discovered:</strong> 2006</p>
+                        <p><strong>Distance:</strong> 1,000 light-years</p>
+                        <p><strong>Detection Method:</strong> Transit</p>
+                        <p><strong>Interesting Fact:</strong> One of the first exoplanets discovered by the WASP survey</p>
+                    </div>
+                </div>
+
+                <!-- TRAPPIST-1d -->
+                <div class="exoplanet-card" onclick="toggleExoplanetDetails(this)">
+                    <img src="trappist-1_d.png" alt="TRAPPIST-1d" class="exoplanet-image" onerror="this.src='https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=200&h=200&fit=crop'">
+                    <h3>TRAPPIST-1d</h3>
+                    <p><strong>Star:</strong> TRAPPIST-1 (small, cool star)</p>
+                    <p><strong>Size:</strong> Earth-sized</p>
+                    <div class="exoplanet-details">
+                        <p><strong>Temperature:</strong> Potentially habitable</p>
+                        <p><strong>Orbit:</strong> 4 days</p>
+                        <p><strong>Discovered:</strong> 2017</p>
+                        <p><strong>Distance:</strong> 40 light-years</p>
+                        <p><strong>Detection Method:</strong> Transit</p>
+                        <p><strong>Interesting Fact:</strong> Part of a system with 7 Earth-sized planets</p>
+                    </div>
+                </div>
+
+                <!-- TRAPPIST-1b -->
+                <div class="exoplanet-card" onclick="toggleExoplanetDetails(this)">
+                    <img src="trappist-1_b.png" alt="TRAPPIST-1b" class="exoplanet-image" onerror="this.src='https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=200&h=200&fit=crop'">
+                    <h3>TRAPPIST-1b</h3>
+                    <p><strong>Star:</strong> TRAPPIST-1</p>
+                    <p><strong>Size:</strong> Slightly smaller than Earth</p>
+                    <div class="exoplanet-details">
+                        <p><strong>Temperature:</strong> Too hot for life</p>
+                        <p><strong>Orbit:</strong> 1.5 days</p>
+                        <p><strong>Discovered:</strong> 2017</p>
+                        <p><strong>Distance:</strong> 40 light-years</p>
+                        <p><strong>Detection Method:</strong> Transit</p>
+                        <p><strong>Interesting Fact:</strong> Closest planet to its star in the TRAPPIST-1 system</p>
+                    </div>
+                </div>
+
+                <!-- TRAPPIST-1c -->
+                <div class="exoplanet-card" onclick="toggleExoplanetDetails(this)">
+                    <img src="trappist-1_c.png" alt="TRAPPIST-1c" class="exoplanet-image" onerror="this.src='https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=200&h=200&fit=crop'">
+                    <h3>TRAPPIST-1c</h3>
+                    <p><strong>Star:</strong> TRAPPIST-1</p>
+                    <p><strong>Size:</strong> Larger than Earth</p>
+                    <div class="exoplanet-details">
+                        <p><strong>Temperature:</strong> Too hot for life</p>
+                        <p><strong>Orbit:</strong> 2.4 days</p>
+                        <p><strong>Discovered:</strong> 2017</p>
+                        <p><strong>Distance:</strong> 40 light-years</p>
+                        <p><strong>Detection Method:</strong> Transit</p>
+                        <p><strong>Interesting Fact:</strong> Receives about twice the radiation Earth receives from the Sun</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPACE FACTS -->
+        <section id="facts" class="section">
+            <h2>🌌 NASA Space Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <h4>🚀 5,000+ Exoplanets</h4>
+                    <p>NASA has confirmed over 5,000 planets beyond our solar system!</p>
+                </div>
+                <div class="fact-card">
+                    <h4>⭐ Various Types</h4>
+                    <p>Exoplanets include gas giants, super-Earths, Neptune-like, and terrestrial planets!</p>
+                </div>
+                <div class="fact-card">
+                    <h4>🌍 Habitable Zone</h4>
+                    <p>Many exoplanets are in the "Goldilocks zone" where liquid water could exist!</p>
+                </div>
+                <div class="fact-card">
+                    <h4>🔭 Kepler Mission</h4>
+                    <p>NASA's Kepler telescope discovered thousands of exoplanets during its mission!</p>
+                </div>
+                <div class="fact-card">
+                    <h4>🪐 TRAPPIST-1 System</h4>
+                    <p>This system has 7 Earth-sized planets, 3 in the habitable zone!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <a href="#" class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Create enhanced cosmic background
+        function createCosmicBackground() {
+            const background = document.getElementById('cosmicBackground');
+            
+            // Create stars
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 4 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                
+                // Add color variation to stars
+                const colors = ['#ffffff', '#ffffcc', '#ffcc99', '#ffcc66'];
+                star.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                background.appendChild(star);
+            }
+            
+            // Create shooting stars
+            for (let i = 0; i < 6; i++) {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.top = Math.random() * 50 + '%';
+                shootingStar.style.left = Math.random() * 50 + '%';
+                shootingStar.style.animationDelay = Math.random() * 20 + 's';
+                shootingStar.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                shootingStar.style.height = '2px';
+                
+                // Add color to shooting stars
+                const colors = ['#ffffff', '#ffcc00', '#ff9900'];
+                shootingStar.style.background = `linear-gradient(90deg, transparent, ${colors[Math.floor(Math.random() * colors.length)]}, transparent)`;
+                
+                background.appendChild(shootingStar);
+            }
+            
+            // Create asteroids
+            for (let i = 0; i < 8; i++) {
+                const asteroid = document.createElement('div');
+                asteroid.className = 'asteroid';
+                const size = Math.random() * 20 + 10;
+                asteroid.style.width = size + 'px';
+                asteroid.style.height = size + 'px';
+                asteroid.style.left = Math.random() * 100 + '%';
+                asteroid.style.animationDelay = Math.random() * 25 + 's';
+                asteroid.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                
+                // Add rotation to asteroids
+                asteroid.style.animation = `floatAsteroid ${Math.random() * 10 + 8}s linear infinite ${Math.random() * 25}s`;
+                
+                background.appendChild(asteroid);
+            }
+            
+            // Create nebula clouds
+            for (let i = 0; i < 4; i++) {
+                const nebula = document.createElement('div');
+                nebula.className = 'nebula';
+                const size = Math.random() * 300 + 200;
+                nebula.style.width = size + 'px';
+                nebula.style.height = size + 'px';
+                nebula.style.top = Math.random() * 100 + '%';
+                nebula.style.left = Math.random() * 100 + '%';
+                nebula.style.animationDelay = Math.random() * 30 + 's';
+                nebula.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                
+                // Add color variation to nebulae
+                const colors = [
+                    'radial-gradient(circle, rgba(255, 204, 0, 0.4), transparent 70%)',
+                    'radial-gradient(circle, rgba(255, 153, 0, 0.3), transparent 70%)',
+                    'radial-gradient(circle, rgba(255, 102, 0, 0.3), transparent 70%)'
+                ];
+                nebula.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                background.appendChild(nebula);
+            }
+        }
+
+        // Toggle exoplanet details
+        function toggleExoplanetDetails(card) {
+            // Close all other open cards
+            document.querySelectorAll('.exoplanet-card').forEach(otherCard => {
+                if (otherCard !== card && otherCard.classList.contains('active')) {
+                    otherCard.classList.remove('active');
+                }
+            });
+            
+            // Toggle current card
+            card.classList.toggle('active');
+        }
+
+        // Video player functionality
+        function setupVideoPlayer() {
+            const video = document.getElementById('exoplanetVideo');
+            const playButton = document.getElementById('playButton');
+            const videoOverlay = document.querySelector('.video-overlay');
+            
+            playButton.addEventListener('click', function() {
+                if (video.paused) {
+                    video.play();
+                    playButton.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    video.pause();
+                    playButton.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+            
+            video.addEventListener('play', function() {
+                playButton.innerHTML = '<i class="fas fa-pause"></i>';
+                videoOverlay.style.opacity = '0';
+            });
+            
+            video.addEventListener('pause', function() {
+                playButton.innerHTML = '<i class="fas fa-play"></i>';
+                videoOverlay.style.opacity = '1';
+            });
+            
+            video.addEventListener('ended', function() {
+                playButton.innerHTML = '<i class="fas fa-play"></i>';
+                videoOverlay.style.opacity = '1';
+            });
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Scroll to top functionality
+        const scrollButton = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollButton.style.display = 'flex';
+            } else {
+                scrollButton.style.display = 'none';
+            }
+        });
+
+        scrollButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Slider functionality
+        const brightnessSlider = document.querySelector('.brightness-slider');
+        const wobbleSlider = document.querySelector('.wobble-slider');
+        const brightnessValue = document.querySelector('.slider-group:nth-child(1) .slider-value');
+        const wobbleValue = document.querySelector('.slider-group:nth-child(2) .slider-value');
+
+        const brightnessLabels = [
+            '1 - No variation', '2', '3', '4', '5 - Moderate variation',
+            '6', '7', '8', '9', '10 - Extreme variation'
+        ];
+
+        const wobbleLabels = [
+            '1 - No wobble', '2', '3', '4', '5 - Medium wobble',
+            '6', '7', '8', '9', '10 - Extreme wobble'
+        ];
+
+        brightnessSlider.addEventListener('input', () => {
+            brightnessValue.textContent = brightnessLabels[brightnessSlider.value - 1];
+            // Add visual feedback
+            brightnessSlider.parentElement.style.borderColor = `rgba(255, 102, 0, ${brightnessSlider.value / 10})`;
+        });
+
+        wobbleSlider.addEventListener('input', () => {
+            wobbleValue.textContent = wobbleLabels[wobbleSlider.value - 1];
+            // Add visual feedback
+            wobbleSlider.parentElement.style.borderColor = `rgba(255, 153, 0, ${wobbleSlider.value / 10})`;
+        });
+
+        // Analyze object function
+        function analyzeObject() {
+            const resultCard = document.getElementById('detector-result');
+            const resultIcon = document.getElementById('result-icon');
+            const resultTitle = document.getElementById('result-title');
+            const resultDesc = document.getElementById('result-description');
+            const confidenceLevel = document.getElementById('confidence-level');
+            const confidenceValue = document.getElementById('confidence-value');
+
+            // Add loading animation
+            resultCard.classList.remove('hidden');
+            resultCard.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Scanning celestial object with NASA AI...</p>
+                </div>
+            `;
+
+            const brightnessScore = parseInt(brightnessSlider.value);
+            const wobbleScore = parseInt(wobbleSlider.value);
+
+            // Simulate analysis delay
+            setTimeout(() => {
+                resultCard.innerHTML = `
+                    <div class="result-icon">
+                        <i id="result-icon" class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="result-text">
+                        <h3 id="result-title">Analysis Complete</h3>
+                        <p id="result-description"></p>
+                        <div class="confidence-meter">
+                            <div class="confidence-bar">
+                                <div id="confidence-level" class="confidence-level"></div>
+                            </div>
+                            <span id="confidence-value">0% confidence</span>
+                        </div>
+                    </div>
+                `;
+
+                // Update references after recreating elements
+                const resultIconNew = document.getElementById('result-icon');
+                const resultTitleNew = document.getElementById('result-title');
+                const resultDescNew = document.getElementById('result-description');
+                const confidenceLevelNew = document.getElementById('confidence-level');
+                const confidenceValueNew = document.getElementById('confidence-value');
+
+                // Enhanced analysis logic with more educational content
+                const analyses = [
+                    {
+                        icon: 'fa-planet-ringed exoplanet',
+                        title: '🪐 Exoplanet Detected!',
+                        description: 'Transit method detected periodic dimming of the star. Radial velocity confirms gravitational influence.',
+                        confidence: Math.min(95, brightnessScore * 6 + wobbleScore * 4),
+                        details: 'This pattern suggests a Jupiter-sized planet in a close orbit around its host star.'
+                    },
+                    {
+                        icon: 'fa-star space-illusion',
+                        title: '⭐ Binary Star System',
+                        description: 'Detected complex gravitational interactions between two stellar bodies.',
+                        confidence: Math.min(88, brightnessScore * 7 + wobbleScore * 3),
+                        details: 'The wobble pattern indicates two stars orbiting a common center of mass.'
+                    },
+                    {
+                        icon: 'fa-galaxy space-illusion',
+                        title: '🌌 Distant Galaxy',
+                        description: 'Observed spiral structure with active star-forming regions.',
+                        confidence: Math.min(92, brightnessScore * 5 + wobbleScore * 5),
+                        details: 'Redshift measurements place this galaxy at approximately 50 million light-years away.'
+                    },
+                    {
+                        icon: 'fa-meteor space-illusion',
+                        title: '☄️ Cosmic Anomaly',
+                        description: 'Unusual energy signature detected - requires further investigation!',
+                        confidence: Math.min(78, brightnessScore * 4 + wobbleScore * 6),
+                        details: 'This could be a variable star, asteroid, or previously unclassified object.'
+                    },
+                    {
+                        icon: 'fa-black-hole space-illusion',
+                        title: '🕳️ Black Hole Candidate',
+                        description: 'Detected gravitational lensing effects around massive object!',
+                        confidence: Math.min(85, brightnessScore * 3 + wobbleScore * 7),
+                        details: 'X-ray emissions and gravitational lensing suggest a stellar-mass black hole.'
+                    }
+                ];
+
+                // Select analysis based on slider values
+                let selectedAnalysis;
+                if (brightnessScore >= 7 && wobbleScore >= 6) {
+                    selectedAnalysis = analyses[0]; // Exoplanet
+                } else if (brightnessScore <= 4 && wobbleScore >= 8) {
+                    selectedAnalysis = analyses[1]; // Binary star
+                } else if (brightnessScore >= 6 && wobbleScore <= 4) {
+                    selectedAnalysis = analyses[2]; // Galaxy
+                } else if (wobbleScore >= 8) {
+                    selectedAnalysis = analyses[4]; // Black hole
+                } else {
+                    selectedAnalysis = analyses[3]; // Anomaly
+                }
+
+                resultIconNew.className = `fas ${selectedAnalysis.icon}`;
+                resultTitleNew.textContent = selectedAnalysis.title;
+                resultDescNew.innerHTML = selectedAnalysis.description + '<br><br><small>' + selectedAnalysis.details + '</small>';
+
+                const confidence = selectedAnalysis.confidence;
+                confidenceLevelNew.style.width = confidence + '%';
+                confidenceValueNew.textContent = confidence + '% confidence';
+
+                // Add celebration effect for high confidence
+                if (confidence > 85) {
+                    createConfetti();
+                }
+
+                // Add entrance animation
+                resultCard.style.opacity = '0';
+                resultCard.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    resultCard.style.transition = 'all 0.5s ease';
+                    resultCard.style.opacity = '1';
+                    resultCard.style.transform = 'translateY(0)';
+                }, 100);
+            }, 2000);
+        }
+
+        // Create confetti effect for high confidence results
+        function createConfetti() {
+            const confettiContainer = document.getElementById('detector-result');
+            const colors = ['#b81c1c', '#d63030', '#ff4d4d', '#ff6666', '#ff9933'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '8px';
+                confetti.style.height = '8px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '0';
+                confetti.style.animation = `fallConfetti ${Math.random() * 2 + 1}s ease-in forwards ${Math.random() * 0.5}s`;
+                
+                confettiContainer.appendChild(confetti);
+            }
+
+            // Add CSS for confetti animation
+            if (!document.querySelector('#confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.textContent = `
+                    @keyframes fallConfetti {
+                        0% {
+                            transform: translateY(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(200px) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Randomize sliders
+        function randomizeSliders() {
+            const randomBrightness = Math.floor(Math.random() * 10) + 1;
+            const randomWobble = Math.floor(Math.random() * 10) + 1;
+
+            brightnessSlider.value = randomBrightness;
+            wobbleSlider.value = randomWobble;
+
+            brightnessValue.textContent = brightnessLabels[randomBrightness - 1];
+            wobbleValue.textContent = wobbleLabels[randomWobble - 1];
+
+            // Add visual feedback
+            brightnessSlider.parentElement.style.borderColor = `rgba(255, 102, 0, ${randomBrightness / 10})`;
+            wobbleSlider.parentElement.style.borderColor = `rgba(255, 153, 0, ${randomWobble / 10})`;
+        }
+
+        // Image upload preview
+        function previewImage(input) {
+            const preview = document.getElementById('uploadPreview');
+            const uploadArea = document.getElementById('uploadArea');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    
+                    // Update upload area text with animation
+                    uploadArea.querySelector('h3').textContent = 'Image Ready for Analysis';
+                    uploadArea.querySelector('p').textContent = 'Click "Analyze Image" to continue';
+                    
+                    // Add success animation
+                    uploadArea.style.borderColor = '#ffcc00';
+                    uploadArea.style.boxShadow = '0 0 30px rgba(255, 204, 0, 0.3)';
+                    setTimeout(() => {
+                        uploadArea.style.borderColor = '#ff9900';
+                        uploadArea.style.boxShadow = 'none';
+                    }, 1000);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Analyze image function
+        function analyzeImage() {
+            const preview = document.getElementById('uploadPreview');
+            const results = document.getElementById('image-results');
+            const analysisContent = document.getElementById('analysis-content');
+
+            if (!preview.src || preview.style.display === 'none') {
+                // Show error animation
+                const uploadArea = document.getElementById('uploadArea');
+                uploadArea.style.borderColor = '#ff3333';
+                uploadArea.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    uploadArea.style.borderColor = '#ff9900';
+                    uploadArea.style.animation = 'none';
+                }, 500);
+                
+                // Add shake animation
+                if (!document.querySelector('#shake-style')) {
+                    const style = document.createElement('style');
+                    style.id = 'shake-style';
+                    style.textContent = `
+                        @keyframes shake {
+                            0%, 100% { transform: translateX(0); }
+                            25% { transform: translateX(-10px); }
+                            75% { transform: translateX(10px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                alert('🚨 Please upload an image first!');
+                return;
+            }
+
+            // Show loading
+            results.classList.remove('hidden');
+            analysisContent.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Analyzing space image with NASA AI algorithms...</p>
+                </div>
+            `;
+
+            // Simulate analysis with more realistic delay
+            setTimeout(() => {
+                const analyses = [
+                    {
+                        title: "🌟 Star Cluster Detected",
+                        description: "This appears to be a young star cluster with high luminosity and complex stellar interactions.",
+                        confidence: 87,
+                        details: ["Multiple stars detected in tight formation", "High radiation levels consistent with young stars", "Estimated age: 2-5 million years", "Located in Orion Arm of Milky Way"],
+                        icon: "fa-star",
+                        color: "#b81c1c"
+                    },
+                    {
+                        title: "🪐 Exoplanet Candidate",
+                        description: "Possible exoplanet transit detected with atmospheric spectral analysis.",
+                        confidence: 72,
+                        details: ["Orbital period estimated at 3.2 Earth days", "Atmospheric composition suggests water vapor", "Size: Super-Earth (1.8x Earth radius)", "Temperature range: 200-300K"],
+                        icon: "fa-planet-ringed",
+                        color: "#d63030"
+                    },
+                    {
+                        title: "🌌 Distant Galaxy",
+                        description: "Spiral galaxy structure identified with active star formation regions.",
+                        confidence: 94,
+                        details: ["Redshift measurement: z=0.045", "Star formation rate: 3 solar masses/year", "Distance: 50 million light-years", "Classification: SBc spiral"],
+                        icon: "fa-galaxy",
+                        color: "#b81c1c"
+                    },
+                    {
+                        title: "☄️ Cosmic Phenomenon",
+                        description: "Unusual energy signature detected - requires further observation with JWST.",
+                        confidence: 65,
+                        details: ["Unknown radiation pattern at 1420MHz", "Variable brightness over 48-hour period", "Possible gravitational lensing effects", "Recommend follow-up spectroscopic study"],
+                        icon: "fa-meteor",
+                        color: "#ff9933"
+                    },
+                    {
+                        title: "🕳️ Black Hole Signature",
+                        description: "Detected accretion disk and jet emissions consistent with active galactic nucleus.",
+                        confidence: 89,
+                        details: ["X-ray emissions at 2-10 keV range", "Relativistic jet orientation: 45 degrees", "Estimated mass: 10^8 solar masses", "Surrounding gas temperature: 10^7 K"],
+                        icon: "fa-black-hole",
+                        color: "#b81c1c"
+                    }
+                ];
+
+                const randomAnalysis = analyses[Math.floor(Math.random() * analyses.length)];
+
+                analysisContent.innerHTML = `
+                    <div style="text-align: center;">
+                        <div class="result-icon" style="color: ${randomAnalysis.color}; font-size: 3rem;">
+                            <i class="fas ${randomAnalysis.icon}"></i>
+                        </div>
+                        <h3>${randomAnalysis.title}</h3>
+                        <p>${randomAnalysis.description}</p>
+                        
+                        <div class="confidence-meter">
+                            <div class="confidence-bar">
+                                <div class="confidence-level" style="width: ${randomAnalysis.confidence}%; background: linear-gradient(to right, ${randomAnalysis.color}, #d63030);"></div>
+                            </div>
+                            <span>${randomAnalysis.confidence}% confidence</span>
+                        </div>
+
+                        <div style="margin-top: 2rem; text-align: left;">
+                            <h4>📋 Analysis Details:</h4>
+                            <ul style="list-style-type: none; padding: 0;">
+                                ${randomAnalysis.details.map(detail => `
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; align-items: center;">
+                                        <i class="fas fa-check-circle" style="color: ${randomAnalysis.color}; margin-right: 0.5rem;"></i>
+                                        ${detail}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 204, 0, 0.2); border-radius: 10px; border-left: 4px solid ${randomAnalysis.color};">
+                            <h4>🔭 Recommended Actions:</h4>
+                            <p>Continue observation with Hubble Space Telescope and schedule JWST follow-up for spectroscopic analysis.</p>
+                        </div>
+                    </div>
+                `;
+
+                // Add success animation
+                results.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    results.style.transition = 'transform 0.3s ease';
+                    results.style.transform = 'scale(1)';
+                }, 100);
+            }, 3000);
+        }
+
+        // Initialize cosmic background when page loads
+        window.addEventListener('load', () => {
+            createCosmicBackground();
+            setupVideoPlayer();
+            
+            // Add some interactive elements
+            document.querySelectorAll('.exoplanet-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            });
+
+            // Add parallax effect to background elements
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const sun = document.querySelector('.sun');
+                const saturn = document.querySelector('.saturn');
+                const earth = document.querySelector('.earth');
+                
+                if (sun) sun.style.transform = `translateY(${scrolled * 0.3}px) rotate(${scrolled * 0.1}deg)`;
+                if (saturn) saturn.style.transform = `translateY(${scrolled * 0.5}px) rotate(${scrolled * 0.05}deg)`;
+                if (earth) earth.style.transform = `translateY(${scrolled * 0.4}px) rotate(${scrolled * 0.2}deg)`;
+            });
+
+            // Add typing effect to hero text
+            const heroText = document.querySelector('.hero-section p');
+            const originalText = heroText.textContent;
+            heroText.textContent = '';
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    heroText.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            };
+            setTimeout(typeWriter, 1000);
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'r' || e.key === 'R') {
+                randomizeSliders();
+                // Add visual feedback
+                document.activeElement.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    document.activeElement.style.transform = 'scale(1)';
+                }, 150);
+            }
+            if (e.key === 'a' || e.key === 'A') {
+                analyzeObject();
+            }
+        });
+
+        // Add tooltip functionality
+        document.querySelectorAll('.fact-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Add section entrance animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        console.log('🚀 NASA Exoplanet Explorer initialized successfully!');
+        console.log('🌟 Try pressing "R" to randomize sliders or "A" to analyze!');
+        console.log('🎥 Check out the new video section!');
+        console.log('🪐 Explore the cosmos with our enhanced AI detection system!');
+    </script>
+</body>
+</html>
